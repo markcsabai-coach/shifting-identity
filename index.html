@@ -1,10 +1,1745 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <title>My Website</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f4ed">
+  <meta name="description" content="Explore identity-shift coaching to notice inherited conditioning, loosen familiar patterns, and move toward a life that feels more fully your own.">
+  <meta property="og:title" content="Beyond the Script — Identity Shift Coaching">
+  <meta property="og:description" content="Make room for who you're becoming. Explore the stories and patterns shaping your self-concept, one grounded shift at a time.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <style>
+/* ===== Beyond the Script ===== */
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #183c33;
+  background: #f6f4ed;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #183c33;
+  --paper: #f6f4ed;
+  --paper-light: #fbfaf6;
+  --forest: #193d33;
+  --forest-deep: #102f28;
+  --rust: #b96045;
+  --line: rgba(24, 60, 51, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body,
+button,
+a {
+  font-family: "DM Sans", sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled),
+a[href] {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: #d9a18c;
+  color: #102f28;
+}
+
+.site-shell {
+  overflow: hidden;
+}
+
+.section-wrap {
+  width: min(1180px, calc(100% - 88px));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  transform: translateY(-150%);
+  padding: 12px 16px;
+  background: var(--forest);
+  color: var(--paper-light);
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  height: 91px;
+  border-bottom: 1px solid rgba(24, 60, 51, 0.1);
+  background: rgba(246, 244, 237, 0.96);
+  position: relative;
+  z-index: 20;
+}
+
+.header-inner {
+  width: min(1280px, calc(100% - 88px));
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  flex: 0 0 auto;
+}
+
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  fill: none;
+  stroke: var(--rust);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wordmark-type {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wordmark-type > span {
+  font: 500 20px/1 "Fraunces", Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.wordmark-type small {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  color: #68786f;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.primary-nav > a:not(.nav-cta) {
+  color: #4e6157;
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 180ms ease;
+}
+
+.primary-nav > a:not(.nav-cta):hover {
+  color: var(--rust);
+}
+
+.nav-cta {
+  border: 1px solid rgba(25, 61, 51, .34);
+  border-radius: 999px;
+  padding: 12px 17px;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.nav-cta:hover {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--paper-light);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.hero {
+  position: relative;
+  min-height: 705px;
+  display: grid;
+  grid-template-columns: 1.02fr .92fr;
+  align-items: center;
+  column-gap: 78px;
+  padding-top: 50px;
+  padding-bottom: 92px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  padding-top: 9px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #728178;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.4;
+}
+
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rust);
+  box-shadow: 0 0 0 4px rgba(185,96,69,.11);
+}
+
+.hero h1 {
+  max-width: 640px;
+  margin: 27px 0 20px;
+  font: 400 clamp(52px, 5.65vw, 78px)/.99 "Fraunces", Georgia, serif;
+  letter-spacing: -.065em;
+}
+
+h1 em,
+h2 em {
+  color: var(--rust);
+  font-weight: 400;
+}
+
+.hero-deck {
+  max-width: 480px;
+  color: #5f7067;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-top: 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 51px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .015em;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  background: var(--forest);
+  color: var(--paper-light);
+  box-shadow: 0 9px 24px rgba(25, 61, 51, .12);
+}
+
+.button-primary:hover {
+  background: var(--forest-deep);
+  box-shadow: 0 12px 27px rgba(25, 61, 51, .19);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #4c6458;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.text-link svg {
+  color: var(--rust);
+  transition: transform 180ms ease;
+}
+
+.text-link:hover svg,
+.approach-link:hover svg,
+.back-top:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 38px;
+  color: #8a9187;
+  font-size: 10px;
+  letter-spacing: .01em;
+}
+
+.hero-note-line {
+  width: 30px;
+  height: 1px;
+  background: #c68b71;
+}
+
+.hero-art-wrap {
+  position: relative;
+  width: min(100%, 460px);
+  justify-self: end;
+  margin-top: 5px;
+}
+
+.hero-art-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/4.35;
+  overflow: hidden;
+  border-radius: 48% 48% 7px 7px;
+  background: #e9e2d2;
+  box-shadow: 0 22px 55px rgba(61, 66, 48, .11);
+}
+
+.hero-art-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(21, 53, 44, .01), rgba(21, 53, 44, .08));
+}
+
+.hero-art-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.art-stamp {
+  position: absolute;
+  z-index: 1;
+  left: 20px;
+  bottom: 24px;
+  width: 116px;
+  height: 116px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border-radius: 50%;
+  background: rgba(246, 244, 237, .9);
+  box-shadow: 0 4px 23px rgba(0,0,0,.06);
+  transform: rotate(-8deg);
+}
+
+.stamp-top,
+.stamp-bottom {
+  font-size: 6px;
+  letter-spacing: .18em;
+  font-weight: 700;
+  color: #718077;
+}
+
+.stamp-main {
+  font: 500 22px/1 "Fraunces", Georgia, serif;
+  color: var(--rust);
+  font-style: italic;
+}
+
+.art-caption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 3px 0;
+  color: #68786f;
+  font-size: 9px;
+}
+
+.caption-number {
+  color: var(--rust);
+  font-size: 8px;
+  letter-spacing: .14em;
+  font-weight: 700;
+}
+
+.caption-rule {
+  height: 1px;
+  flex: 1;
+  background: rgba(24, 60, 51, .17);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #829087;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+
+.hero-scroll svg {
+  color: var(--rust);
+}
+
+.belief-band {
+  background: var(--forest);
+  color: var(--paper-light);
+}
+
+.belief-inner {
+  min-height: 287px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 180px 1fr 180px;
+  gap: 40px;
+  align-items: center;
+  overflow: hidden;
+}
+
+.belief-kicker {
+  display: flex;
+  align-self: start;
+  align-items: center;
+  gap: 10px;
+  padding-top: 66px;
+  color: #a8b8ad;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  white-space: nowrap;
+}
+
+.section-index {
+  color: var(--rust);
+  font: 500 15px/1 "Fraunces", Georgia, serif;
+  letter-spacing: 0;
+}
+
+.belief-content {
+  padding: 46px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.belief-content h2 {
+  margin: 0 0 15px;
+  font: 400 clamp(30px, 3.3vw, 43px)/1.12 "Fraunces", Georgia, serif;
+  letter-spacing: -.045em;
+}
+
+.belief-content h2 em {
+  color: #e7ad8f;
+}
+
+.belief-content p {
+  max-width: 570px;
+  margin: 0;
+  color: #bdcbc2;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.belief-aside {
+  width: 160px;
+  height: 160px;
+  justify-self: end;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.aside-orbit {
+  position: absolute;
+  border: 1px solid rgba(228, 193, 162, .35);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  width: 116px;
+  height: 116px;
+}
+
+.orbit-two {
+  width: 149px;
+  height: 149px;
+  border-color: rgba(228, 193, 162, .2);
+}
+
+.aside-sun {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #c77957;
+  box-shadow: 0 0 38px rgba(199, 121, 87, .24);
+}
+
+.aside-label {
+  position: absolute;
+  right: -8px;
+  bottom: 11px;
+  color: #c5cec6;
+  font-size: 7px;
+  line-height: 1.5;
+  letter-spacing: .17em;
+  text-align: right;
+}
+
+.pattern-section {
+  padding-top: 112px;
+  padding-bottom: 122px;
+}
+
+.section-heading {
+  max-width: 650px;
+}
+
+.section-heading .eyebrow,
+.expect-heading .eyebrow {
+  margin-bottom: 20px;
+}
+
+.section-heading h2,
+.expect-heading h2 {
+  margin: 0;
+  font: 400 clamp(43px, 5vw, 63px)/1.02 "Fraunces", Georgia, serif;
+  letter-spacing: -.06em;
+}
+
+.section-intro {
+  max-width: 485px;
+  margin: 22px 0 0;
+  color: #718076;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.pattern-compare {
+  display: grid;
+  grid-template-columns: 1fr 42px 1fr;
+  align-items: center;
+  gap: 20px;
+  margin-top: 56px;
+}
+
+.pattern-card {
+  min-height: 269px;
+  padding: 31px 35px 24px;
+  border-radius: 4px;
+}
+
+.old-card {
+  background: #ebe8de;
+}
+
+.new-card {
+  background: #e2e8df;
+}
+
+.card-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #7d867a;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+
+.tiny-ring {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--rust);
+  border-radius: 50%;
+}
+
+.tiny-sun {
+  width: 7px;
+  height: 7px;
+  background: #a3664e;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(163,102,78,.13);
+}
+
+.old-card ul {
+  display: grid;
+  gap: 15px;
+  list-style: none;
+  padding: 0;
+  margin: 27px 0 25px;
+  color: #495e53;
+  font: 400 19px/1.35 "Fraunces", Georgia, serif;
+}
+
+.line-dash {
+  color: #c47b5b;
+  margin-right: 10px;
+  font-family: "DM Sans", sans-serif;
+}
+
+.card-footer {
+  padding-top: 14px;
+  border-top: 1px solid rgba(24,60,51,.12);
+  color: #859086;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.compare-arrow {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  color: var(--rust);
+  border: 1px solid rgba(185,96,69,.3);
+  border-radius: 50%;
+}
+
+.new-question {
+  max-width: 380px;
+  margin: 31px 0 27px;
+  color: var(--forest);
+  font: 400 clamp(24px, 2.6vw, 34px)/1.15 "Fraunces", Georgia, serif;
+  letter-spacing: -.04em;
+}
+
+.question-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #7e8d80;
+  font-size: 9px;
+}
+
+.question-note svg {
+  color: var(--rust);
+}
+
+.approach-section {
+  background: var(--forest);
+  color: var(--paper-light);
+}
+
+.approach-inner {
+  display: grid;
+  grid-template-columns: .87fr 1fr;
+  gap: 128px;
+  padding-top: 108px;
+  padding-bottom: 105px;
+}
+
+.eyebrow-light {
+  color: #a5b5aa;
+}
+
+.approach-intro h2 {
+  margin: 23px 0 19px;
+  font: 400 clamp(46px, 5vw, 62px)/.99 "Fraunces", Georgia, serif;
+  letter-spacing: -.06em;
+}
+
+.approach-intro h2 em {
+  color: #e0a07d;
+}
+
+.approach-intro > p:not(.eyebrow) {
+  max-width: 380px;
+  color: #bfcbc3;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.approach-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  color: #e7b49a;
+  font-size: 10px;
+  font-weight: 600;
+  transition: color 180ms ease;
+}
+
+.approach-link:hover {
+  color: #fff2e7;
+}
+
+.approach-link svg,
+.back-top svg {
+  transition: transform 180ms ease;
+}
+
+.steps-list {
+  border-top: 1px solid rgba(236,239,232,.25);
+}
+
+.step-item {
+  padding: 23px 2px 22px;
+  border-bottom: 1px solid rgba(236,239,232,.25);
+}
+
+.step-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.step-number {
+  color: #d9916f;
+  font: 400 16px/1 "Fraunces", Georgia, serif;
+}
+
+.step-marker {
+  color: #91a39a;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+
+.step-item h3 {
+  margin: 13px 0 6px;
+  color: #f4f1e8;
+  font: 400 24px/1.1 "Fraunces", Georgia, serif;
+  letter-spacing: -.03em;
+}
+
+.step-item p {
+  max-width: 445px;
+  margin: 0;
+  color: #b2c0b7;
+  font-size: 10px;
+  line-height: 1.75;
+}
+
+.reflection-section {
+  min-height: 545px;
+  position: relative;
+  display: grid;
+  grid-template-columns: .72fr 1fr;
+  gap: 70px;
+  align-items: center;
+  padding-top: 95px;
+  padding-bottom: 95px;
+}
+
+.reflection-ornament {
+  width: 265px;
+  height: 265px;
+  position: relative;
+  justify-self: center;
+}
+
+.reflection-orbit {
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(185,96,69,.28);
+  border-radius: 50%;
+}
+
+.reflection-orbit-a {
+  transform: rotate(-32deg) scaleX(.62);
+}
+
+.reflection-orbit-b {
+  transform: rotate(32deg) scaleX(.62);
+}
+
+.reflection-core {
+  position: absolute;
+  inset: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #f4ca9a 0%, #d88d68 48%, #9f6048 100%);
+  box-shadow: 0 9px 33px rgba(185,96,69,.2);
+}
+
+.reflection-content {
+  max-width: 610px;
+}
+
+.reflection-content h2 {
+  margin: 20px 0 12px;
+  font: 400 clamp(40px, 4.6vw, 58px)/1.02 "Fraunces", Georgia, serif;
+  letter-spacing: -.055em;
+}
+
+.reflection-subtitle {
+  color: #758278;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.prompt-card {
+  margin-top: 29px;
+  padding: 21px 23px 16px;
+  border: 1px solid rgba(24,60,51,.16);
+  background: rgba(251,250,246,.6);
+  box-shadow: 0 11px 32px rgba(25,61,51,.04);
+}
+
+.prompt-label {
+  color: #79877d;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+
+.prompt-text {
+  min-height: 56px;
+  margin: 13px 0 19px;
+  color: var(--forest);
+  font: 400 21px/1.3 "Fraunces", Georgia, serif;
+}
+
+.prompt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 13px;
+  border-top: 1px solid rgba(24,60,51,.12);
+}
+
+.prompt-next,
+.prompt-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--forest);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.prompt-next svg {
+  color: var(--rust);
+  transition: transform 180ms ease;
+}
+
+.prompt-next:hover svg {
+  transform: translateX(3px);
+}
+
+.prompt-copy {
+  color: #7a857d;
+  font-weight: 500;
+}
+
+.prompt-copy:hover {
+  color: var(--rust);
+}
+
+.expect-section {
+  background: #ece9df;
+}
+
+.expect-inner {
+  display: grid;
+  grid-template-columns: 1fr .78fr;
+  gap: 130px;
+  padding-top: 100px;
+  padding-bottom: 104px;
+}
+
+.expect-heading h2 {
+  font-size: clamp(39px, 4.5vw, 55px);
+}
+
+.expect-body {
+  padding-top: 36px;
+}
+
+.expect-body > p:first-child {
+  max-width: 465px;
+  margin: 0;
+  color: #66786e;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.expect-points {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.expect-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: #435c50;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.point-check {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  display: grid;
+  place-items: center;
+  margin-top: -1px;
+  border-radius: 50%;
+  background: rgba(185,96,69,.12);
+  color: var(--rust);
+}
+
+.expect-note {
+  margin: 25px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(24,60,51,.13);
+  color: #829087;
+  font-size: 9px;
+  line-height: 1.75;
+}
+
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--forest-deep);
+  color: var(--paper-light);
+  text-align: center;
+}
+
+.contact-inner {
+  min-height: 475px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 77px;
+  padding-bottom: 72px;
+}
+
+.contact-mark {
+  width: 55px;
+  height: 55px;
+  margin-bottom: 23px;
+  opacity: .8;
+}
+
+.contact-mark svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #d17f5e;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-inner h2 {
+  margin: 17px 0 12px;
+  font: 400 clamp(44px, 5.8vw, 68px)/.98 "Fraunces", Georgia, serif;
+  letter-spacing: -.06em;
+}
+
+.contact-inner h2 em {
+  color: #e0a07d;
+}
+
+.contact-deck {
+  max-width: 505px;
+  margin: 7px 0 25px;
+  color: #bac6bd;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.button-light {
+  background: #f3ede1;
+  color: var(--forest);
+}
+
+.button-light:hover {
+  background: white;
+  box-shadow: 0 9px 23px rgba(0,0,0,.14);
+}
+
+.contact-followup {
+  margin: 16px 0 0;
+  color: #9caea2;
+  font-size: 8px;
+}
+
+.site-footer {
+  background: #f2efe6;
+}
+
+.footer-inner {
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid rgba(24,60,51,.13);
+}
+
+.footer-wordmark .brand-mark {
+  width: 34px;
+  height: 34px;
+}
+
+.footer-wordmark .wordmark-type > span {
+  font-size: 18px;
+}
+
+.footer-note {
+  color: #77847a;
+  font: italic 16px/1 "Fraunces", Georgia, serif;
+}
+
+.back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #52685b;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.footer-bottom {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: #889189;
+  font-size: 8px;
+}
+
+.footer-bottom a {
+  color: #52685b;
+}
+
+.footer-bottom a:hover {
+  color: var(--rust);
+}
+
+@media (max-width: 1020px) {
+  .section-wrap {
+    width: min(100% - 64px, 900px);
+  }
+  .header-inner {
+    width: calc(100% - 64px);
+  }
+  .primary-nav {
+    gap: 20px;
+  }
+  .hero {
+    column-gap: 40px;
+    min-height: 650px;
+  }
+  .hero h1 {
+    font-size: clamp(49px, 6.5vw, 68px);
+  }
+  .hero-art-wrap {
+    max-width: 390px;
+  }
+  .belief-inner {
+    grid-template-columns: 135px 1fr 130px;
+    gap: 22px;
+  }
+  .belief-content h2 {
+    font-size: 38px;
+  }
+  .approach-inner {
+    gap: 70px;
+  }
+  .expect-inner {
+    gap: 72px;
+  }
+  .reflection-section {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 74px;
+  }
+  .section-wrap {
+    width: calc(100% - 42px);
+  }
+  .site-header {
+    height: 74px;
+  }
+  .header-inner {
+    width: calc(100% - 38px);
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+  .wordmark-type > span {
+    font-size: 18px;
+  }
+  .wordmark-type small {
+    font-size: 7px;
+  }
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(25,61,51,.2);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--forest);
+  }
+  .primary-nav {
+    position: absolute;
+    inset: 73px 0 auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 21px 20px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 16px 24px rgba(25,61,51,.07);
+  }
+  .primary-nav.is-open {
+    display: flex;
+  }
+  .primary-nav > a:not(.nav-cta) {
+    padding: 15px 2px;
+    border-bottom: 1px solid rgba(24,60,51,.09);
+    font-size: 12px;
+  }
+  .nav-cta {
+    align-self: flex-start;
+    margin-top: 14px;
+  }
+  .hero {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 34px;
+    padding-top: 59px;
+    padding-bottom: 86px;
+  }
+  .hero-copy {
+    padding-top: 0;
+  }
+  .hero h1 {
+    margin: 22px 0 17px;
+    font-size: clamp(47px, 12vw, 69px);
+  }
+  .hero-deck {
+    max-width: 560px;
+    font-size: 13px;
+  }
+  .hero-actions {
+    gap: 15px;
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 25px;
+  }
+  .hero-note {
+    margin-top: 26px;
+    font-size: 9px;
+  }
+  .hero-art-wrap {
+    width: 86%;
+    max-width: 420px;
+    align-self: flex-end;
+  }
+  .hero-art-frame {
+    aspect-ratio: 4/4.05;
+  }
+  .hero-scroll {
+    bottom: 24px;
+  }
+  .belief-inner {
+    min-height: unset;
+    display: block;
+    padding-top: 36px;
+    padding-bottom: 43px;
+  }
+  .belief-kicker {
+    padding-top: 0;
+  }
+  .belief-content {
+    padding: 32px 0 0;
+  }
+  .belief-content h2 {
+    max-width: 600px;
+    font-size: clamp(34px, 8.5vw, 44px);
+  }
+  .belief-content p {
+    max-width: 520px;
+    font-size: 11px;
+  }
+  .belief-aside {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    right: -8px;
+    bottom: 0;
+    opacity: .34;
+  }
+  .belief-content {
+    padding-right: 25px;
+  }
+  .orbit-one {
+    width: 84px;
+    height: 84px;
+  }
+  .orbit-two {
+    width: 108px;
+    height: 108px;
+  }
+  .aside-sun {
+    width: 35px;
+    height: 35px;
+  }
+  .pattern-section {
+    padding-top: 76px;
+    padding-bottom: 78px;
+  }
+  .section-heading h2 {
+    font-size: clamp(43px, 10vw, 57px);
+  }
+  .section-intro {
+    margin-top: 17px;
+  }
+  .pattern-compare {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 35px;
+  }
+  .pattern-card {
+    min-height: auto;
+    padding: 25px 24px 20px;
+  }
+  .old-card ul {
+    font-size: 18px;
+  }
+  .compare-arrow {
+    transform: rotate(90deg);
+    width: 32px;
+    height: 32px;
+  }
+  .new-question {
+    font-size: 30px;
+  }
+  .approach-inner {
+    display: block;
+    padding-top: 78px;
+    padding-bottom: 76px;
+  }
+  .approach-intro h2 {
+    font-size: clamp(48px, 10vw, 62px);
+  }
+  .approach-intro > p:not(.eyebrow) {
+    max-width: 540px;
+  }
+  .steps-list {
+    margin-top: 40px;
+  }
+  .step-item {
+    padding: 20px 2px;
+  }
+  .step-item h3 {
+    font-size: 23px;
+  }
+  .step-item p {
+    font-size: 10px;
+  }
+  .reflection-section {
+    min-height: unset;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+    padding-top: 75px;
+    padding-bottom: 76px;
+  }
+  .reflection-ornament {
+    order: 2;
+    width: 155px;
+    height: 155px;
+    align-self: flex-end;
+    margin: -7px 10px -20px 0;
+  }
+  .reflection-orbit {
+    inset: 10px;
+  }
+  .reflection-core {
+    inset: 53px;
+  }
+  .reflection-content h2 {
+    font-size: clamp(41px, 9vw, 54px);
+  }
+  .prompt-card {
+    position: relative;
+    z-index: 1;
+    padding: 18px 17px 14px;
+  }
+  .prompt-text {
+    font-size: 20px;
+  }
+  .expect-inner {
+    display: block;
+    padding-top: 76px;
+    padding-bottom: 78px;
+  }
+  .expect-heading h2 {
+    font-size: clamp(40px, 8.4vw, 54px);
+  }
+  .expect-body {
+    padding-top: 21px;
+  }
+  .contact-inner {
+    min-height: unset;
+    padding-top: 68px;
+    padding-bottom: 64px;
+  }
+  .contact-inner h2 {
+    font-size: clamp(43px, 10vw, 60px);
+  }
+  .contact-deck {
+    font-size: 10px;
+  }
+  .footer-inner {
+    min-height: 84px;
+  }
+  .footer-note {
+    display: none;
+  }
+  .footer-bottom {
+    min-height: 62px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 6px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .footer-bottom > span:nth-child(2) {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .section-wrap {
+    width: calc(100% - 34px);
+  }
+  .header-inner {
+    width: calc(100% - 32px);
+  }
+  .hero h1 {
+    font-size: 46px;
+  }
+  .hero-art-wrap {
+    width: 92%;
+  }
+  .footer-bottom {
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+*::before,
+*::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Icons (inline SVG sprite) */ .icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nav-checkbox:focus-visible + .site-header .menu-toggle {
+  outline: 3px solid var(--rust);
+  outline-offset: 4px;
+}
+
+/* CSS-only mobile menu */ .menu-toggle {
+  cursor: pointer;
+}
+
+.menu-toggle .icon-close {
+  display: none;
+}
+
+.nav-checkbox:checked + .site-header .menu-toggle .icon-open {
+  display: none;
+}
+
+.nav-checkbox:checked + .site-header .menu-toggle .icon-close {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .nav-checkbox:checked + .site-header .primary-nav {
+    display: flex;
+  }
+}
+
+/* CSS-only reflection prompts */ .prompt-slide {
+  display: none;
+}
+
+.prompt-radio:nth-of-type(1):checked ~ .prompt-slide:nth-of-type(1),
+.prompt-radio:nth-of-type(2):checked ~ .prompt-slide:nth-of-type(2),
+.prompt-radio:nth-of-type(3):checked ~ .prompt-slide:nth-of-type(3),
+.prompt-radio:nth-of-type(4):checked ~ .prompt-slide:nth-of-type(4) {
+  display: block;
+}
+
+.prompt-radio:focus-visible ~ .prompt-slide {
+  outline: 3px solid var(--rust);
+  outline-offset: 4px;
+}
+
+.prompt-next {
+  cursor: pointer;
+}
+
+.prompt-slide .prompt-actions {
+  justify-content: flex-start;
+}
+
+
+/* ===== Fonts (DM Sans, Fraunces; SIL OFL) ===== */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/dm-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/fraunces-latin.woff2") format("woff2");
+}
+  </style>
+  <title>Beyond the Script — Identity Shift Coaching</title>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <p>Welcome to my website.</p>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="site-shell">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <input class="nav-checkbox sr-only" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu" aria-controls="primary-navigation">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#top" aria-label="Beyond the Script home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M8 33V20C8 11.7 13.4 6 20.4 6S32 11.2 32 19.4V33" />
+              <path d="M14 33V21c0-4.5 2.5-7.4 6.4-7.4s6.3 2.9 6.3 7.4v12" />
+              <path d="M5 33h30" />
+            </svg>
+          <span class="wordmark-type">
+            <span>beyond the script</span>
+            <small>IDENTITY SHIFT COACHING</small>
+          </span>
+        </a>
+
+        <label class="menu-toggle" for="nav-toggle">
+          <span class="sr-only">Open or close navigation menu</span>
+          <svg class="icon icon-open" width="22" height="22" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon-close" width="22" height="22" aria-hidden="true"><use href="#i-x"/></svg>
+        </label>
+
+        <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+          <a href="#approach">The approach</a>
+          <a href="#reflection">A moment to reflect</a>
+          <a href="#what-to-expect">What to expect</a>
+          <a class="nav-cta" href="#contact">Book an introduction <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> MAKE ROOM FOR WHO YOU'RE BECOMING</p>
+          <h1 id="hero-title">You can outgrow<br>the story <em>you inherited.</em></h1>
+          <p class="hero-deck">The life you want can start with a different relationship to who you believe you are. Together, we can explore the old conditioning and familiar patterns that no longer feel like yours.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#approach">Explore the approach <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="text-link" href="#contact">Book an introductory conversation <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+          <div class="hero-note">
+            <span class="hero-note-line"></span>
+            <span>No overnight reinvention. Just one honest shift at a time.</span>
+          </div>
+        </div>
+
+        <div class="hero-art-wrap">
+          <div class="hero-art-frame">
+            <img src="images/identity-threshold.webp" alt="An open archway frames a winding path toward a sunlit, sage-green horizon." width="1536" height="1920" fetchpriority="high">
+            <div class="art-stamp" aria-hidden="true">
+              <span class="stamp-top">A PRACTICE IN</span>
+              <span class="stamp-main">becoming</span>
+              <span class="stamp-bottom">AT YOUR OWN PACE</span>
+            </div>
+          </div>
+          <div class="art-caption">
+            <span class="caption-number">01 / 03</span>
+            <span>Awareness is a beginning.</span>
+            <span class="caption-rule"></span>
+          </div>
+        </div>
+        <a class="hero-scroll" href="#why-it-matters" aria-label="Scroll to learn why identity matters">
+          <span>SCROLL TO EXPLORE</span> <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+        </a>
+      </section>
+
+      <section class="belief-band" id="why-it-matters" aria-labelledby="belief-title">
+        <div class="belief-inner section-wrap">
+          <div class="belief-kicker"><span class="section-index">01</span><span>THE SPACE BETWEEN</span></div>
+          <div class="belief-content">
+            <h2 id="belief-title">Your past may explain a pattern.<br><em>It doesn't have to define your next move.</em></h2>
+            <p>The words we learned to live by can become the lens through which we see what's possible. Noticing that lens creates a little space: enough to ask whether it still belongs to you.</p>
+          </div>
+          <div class="belief-aside" aria-hidden="true">
+            <span class="aside-orbit orbit-one"></span>
+            <span class="aside-orbit orbit-two"></span>
+            <span class="aside-sun"></span>
+            <span class="aside-label">SPACE TO<br>REIMAGINE</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern-section section-wrap" aria-labelledby="pattern-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="section-index">02</span> FROM AUTOPILOT TO AWARENESS</p>
+          <h2 id="pattern-title">A familiar thought<br>is not a <em>final answer.</em></h2>
+          <p class="section-intro">Sometimes we carry old conclusions into new moments. A shift can begin by meeting them with curiosity instead of treating them as facts.</p>
+        </div>
+
+        <div class="pattern-compare">
+          <div class="pattern-card old-card">
+            <div class="card-label"><span class="tiny-ring"></span> THE OLD SCRIPT</div>
+            <ul>
+                <li><span class="line-dash" aria-hidden="true">—</span>I always fall back into the same patterns.</li>
+                <li><span class="line-dash" aria-hidden="true">—</span>Maybe this just isn't who I am.</li>
+                <li><span class="line-dash" aria-hidden="true">—</span>I'll go for it when I feel more ready.</li>
+            </ul>
+            <div class="card-footer">A thought can feel familiar without being the whole truth.</div>
+          </div>
+          <div class="compare-arrow" aria-hidden="true"><svg class="icon" width="23" height="23" aria-hidden="true"><use href="#i-arrow-right"/></svg></div>
+          <div class="pattern-card new-card">
+            <div class="card-label"><span class="tiny-sun"></span> A NEW QUESTION</div>
+            <p class="new-question">What might become possible if I saw myself differently?</p>
+            <div class="question-note"><svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-sparkles"/></svg><span>Not a demand for certainty. An opening.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="approach-section" id="approach" aria-labelledby="approach-title">
+        <div class="section-wrap approach-inner">
+          <div class="approach-intro">
+            <p class="eyebrow eyebrow-light"><span class="section-index">03</span> A GROUNDED WAY FORWARD</p>
+            <h2 id="approach-title">Change the way you<br>see <em>yourself.</em></h2>
+            <p>Identity work is not about pretending to be someone else. It is a way to notice what has been shaping your choices, then practice relating to yourself with more intention.</p>
+            <a class="approach-link" href="#what-to-expect">See what coaching can look like <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+          <div class="steps-list">
+              <article class="step-item">
+                <div class="step-topline"><span class="step-number">01</span><span class="step-marker">AWARENESS</span></div>
+                <h3>Notice the script</h3>
+                <p>Get curious about the assumptions and familiar responses that show up around the things you want.</p>
+              </article>
+              <article class="step-item">
+                <div class="step-topline"><span class="step-number">02</span><span class="step-marker">PERSPECTIVE</span></div>
+                <h3>Choose a truer story</h3>
+                <p>Explore a self-concept that makes more room for your values, capacity, and next chapter.</p>
+              </article>
+              <article class="step-item">
+                <div class="step-topline"><span class="step-number">03</span><span class="step-marker">INTEGRATION</span></div>
+                <h3>Practice the shift</h3>
+                <p>Bring that new perspective into everyday choices, one grounded step at a time.</p>
+              </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="reflection-section section-wrap" id="reflection" aria-labelledby="reflection-title">
+        <div class="reflection-ornament" aria-hidden="true">
+          <span class="reflection-orbit reflection-orbit-a"></span>
+          <span class="reflection-orbit reflection-orbit-b"></span>
+          <span class="reflection-core"></span>
+        </div>
+        <div class="reflection-content">
+          <p class="eyebrow"><span class="section-index">04</span> A MOMENT FOR YOU</p>
+          <h2 id="reflection-title">Before you move forward,<br><em>pause and notice.</em></h2>
+          <p class="reflection-subtitle">Take what resonates. Leave what doesn't. There's no right answer here.</p>
+          <div class="prompt-card">
+            <span class="prompt-label">A QUESTION TO SIT WITH</span>
+                <input class="prompt-radio sr-only" type="radio" name="prompt" id="prompt-1" aria-label="Prompt 1 of 4" checked>
+                <input class="prompt-radio sr-only" type="radio" name="prompt" id="prompt-2" aria-label="Prompt 2 of 4">
+                <input class="prompt-radio sr-only" type="radio" name="prompt" id="prompt-3" aria-label="Prompt 3 of 4">
+                <input class="prompt-radio sr-only" type="radio" name="prompt" id="prompt-4" aria-label="Prompt 4 of 4">
+                <div class="prompt-slide">
+                  <p class="prompt-text">What belief about yourself feels inherited rather than chosen?</p>
+                  <div class="prompt-actions">
+                    <label class="prompt-next" for="prompt-2">Another prompt <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow-right"/></svg></label>
+                  </div>
+                </div>
+                <div class="prompt-slide">
+                  <p class="prompt-text">Where are you still waiting to feel ready before you let yourself begin?</p>
+                  <div class="prompt-actions">
+                    <label class="prompt-next" for="prompt-3">Another prompt <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow-right"/></svg></label>
+                  </div>
+                </div>
+                <div class="prompt-slide">
+                  <p class="prompt-text">What would you try if you trusted that your past is not a prediction?</p>
+                  <div class="prompt-actions">
+                    <label class="prompt-next" for="prompt-4">Another prompt <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow-right"/></svg></label>
+                  </div>
+                </div>
+                <div class="prompt-slide">
+                  <p class="prompt-text">Which small choice would feel like the person you are becoming?</p>
+                  <div class="prompt-actions">
+                    <label class="prompt-next" for="prompt-1">Another prompt <svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow-right"/></svg></label>
+                  </div>
+                </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="expect-section" id="what-to-expect" aria-labelledby="expect-title">
+        <div class="expect-inner section-wrap">
+          <div class="expect-heading">
+            <p class="eyebrow"><span class="section-index">05</span> THE COACHING EXPERIENCE</p>
+            <h2 id="expect-title">A space to get curious,<br><em>not to get it perfect.</em></h2>
+          </div>
+          <div class="expect-body">
+            <p>Coaching can be a collaborative place to name what you want, explore the beliefs and patterns you notice, and consider practical ways to move toward a more self-authored life.</p>
+            <div class="expect-points">
+              <div class="expect-point"><span class="point-check"><svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-check"/></svg></span><span>Start with the life you want to move toward.</span></div>
+              <div class="expect-point"><span class="point-check"><svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-check"/></svg></span><span>Make room for honest questions, at your own pace.</span></div>
+              <div class="expect-point"><span class="point-check"><svg class="icon" width="13" height="13" aria-hidden="true"><use href="#i-check"/></svg></span><span>Look for small choices that feel aligned with who you are becoming.</span></div>
+            </div>
+            <p class="expect-note">Your path is your own. Coaching is a partnership in reflection and action, not a promise of a particular result.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="contact-inner section-wrap">
+          <div class="contact-mark" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <path d="M22 98V58c0-27 15-46 38-46s39 19 39 46v40" />
+              <path d="M40 98V59c0-14 7-24 20-24s20 10 20 24v39" />
+              <path d="M14 98h92" />
+            </svg>
+          </div>
+          <p class="eyebrow eyebrow-light">WHEN YOU'RE READY</p>
+          <h2 id="contact-title">Your next chapter<br>can start with <em>a conversation.</em></h2>
+          <p class="contact-deck">Bring a question, a hope, or simply the feeling that something could change. An introductory conversation is a chance to share what you're looking for and see whether this work feels like a fit.</p>
+          <a class="button button-light" href="#reflection">Begin with a moment of reflection <svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner section-wrap">
+        <a class="wordmark footer-wordmark" href="#top">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M8 33V20C8 11.7 13.4 6 20.4 6S32 11.2 32 19.4V33" />
+              <path d="M14 33V21c0-4.5 2.5-7.4 6.4-7.4s6.3 2.9 6.3 7.4v12" />
+              <path d="M5 33h30" />
+            </svg>
+          <span class="wordmark-type">
+            <span>beyond the script</span>
+            <small>IDENTITY SHIFT COACHING</small>
+          </span>
+        </a>
+        <span class="footer-note">A life more fully your own.</span>
+        <a class="back-top" href="#top">Back to top <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      </div>
+      <div class="footer-bottom section-wrap">
+        <span>© 2026 Beyond the Script</span>
+        <span>Personal growth through reflection and practice.</span>
+        <a href="#contact">Book an introduction</a>
+      </div>
+    </footer>
+  </div>
 </body>
-</html>   
+</html>
